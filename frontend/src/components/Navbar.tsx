@@ -53,7 +53,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
@@ -76,7 +76,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Auth Controls */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 whitespace-nowrap">
             {isAuthenticated && user ? (
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
@@ -132,7 +132,7 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="md:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100"
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -141,7 +141,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
           <NavLink to="/" end onClick={() => setMobileOpen(false)} className={navLinkClass}>
             Home
           </NavLink>
