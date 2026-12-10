@@ -224,6 +224,28 @@ class TestAdminAnalytics:
         cust_stats = customer_client.get("/api/admin/stats")
         assert cust_stats.status_code == 403
 
+        admin_events = admin_client.get("/api/admin/events")
+        assert admin_events.status_code == 200
+        assert len(admin_events.data) == 1
+
+        admin_bookings = admin_client.get("/api/admin/bookings")
+        assert admin_bookings.status_code == 200
+        assert len(admin_bookings.data) == 2
+        assert "user_email" in admin_bookings.data[0]
+
+        cust_bookings = customer_client.get("/api/admin/bookings")
+        assert cust_bookings.status_code == 403
+
+    def test_consistent_error_payload_format(self, customer_client):
+        res = customer_client.post(
+            "/api/events/00000000-0000-0000-0000-000000000000/book",
+            {"tickets": 0},
+            format="json",
+        )
+        assert res.status_code == 400
+        assert "detail" in res.data
+        assert "errors" in res.data
+
 
 @pytest.mark.django_db(transaction=True)
 class TestConcurrentBookingSafety:
