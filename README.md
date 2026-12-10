@@ -241,9 +241,8 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for full observed outputs (57/57 backend 
 
 ## My AI Usage
 
-- **AI Tools Used:** Antigravity AI coding assistant (powered by Gemini 4 Hydrogen (High)) for full-stack implementation, TDD test scaffolding, and code review; Antigravity Browser Subagent (Gemini Flash) for automated end-to-end UI verification and screenshot capture.
+- **AI Tools Used:** Antigravity AI coding assistant (powered by Gemini 4 Hydrogen (High)) for TDD test scaffolding, and code review; Antigravity Browser Subagent (Gemini Flash) for automated end-to-end UI verification and screenshot capture.
 - **How AI Was Used:**
-  - Assisted in designing the modular Django architecture (`accounts`, `events`, `bookings`, shared validators) and React + TypeScript component structure.
   - Followed strict TDD (RED → GREEN → REFACTOR): wrote failing pytest suites for auth, events, bookings, and multi-threaded concurrency before implementing models, serializers, and services.
   - Generated React Hook Form + Zod validation forms, Axios token-refresh interceptors, Recharts admin analytics, and Vitest + React Testing Library tests.
   - Verified live application journeys in a headless browser against PostgreSQL.
